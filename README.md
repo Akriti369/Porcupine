@@ -1,5 +1,5 @@
 
-# 🦔 Porcupine — The Quiet Guardian
+# 🦔 Porcupine 
 
 Experimenting with JavaScript beyond traditional web development through an interactive 3D woodland meadow featuring a rigged Crested Porcupine.
 An exploration of 3D graphics, natural environments, interactive animation, and real-time rendering using Three.js, GSAP, and Vite.
