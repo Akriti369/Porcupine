@@ -1,0 +1,572 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+
+    --bg: #080d0a;
+
+    --ivory: #e8e4d8;
+
+    --gold: #bba16c;
+
+    --muted: #8d998b;
+
+}
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+html,
+body {
+
+    width: 100%;
+
+    height: 100%;
+
+    overflow: hidden;
+
+    background: var(--bg);
+
+    color: var(--ivory);
+
+    font-family: 'Manrope', sans-serif;
+
+}
+
+#scene {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    touch-action: none;
+
+}
+
+.vignette {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background: radial-gradient(
+
+        ellipse at 50% 45%,
+
+        transparent 30%,
+
+        rgba(3, 7, 4, 0.25) 65%,
+
+        rgba(3, 7, 4, 0.85) 100%
+
+    );
+
+}
+
+.grain {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: 0.035;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+}
+
+.topbar {
+
+    position: fixed;
+
+    top: 0;
+
+    width: 100%;
+
+    padding: 32px 5%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    pointer-events: none;
+
+}
+
+.brand {
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    letter-spacing: 4px;
+
+}
+
+.brand span {
+
+    color: var(--gold);
+
+}
+
+.edition {
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    color: var(--muted);
+
+}
+
+.editorial {
+
+    position: fixed;
+
+    left: 5%;
+
+    top: 48%;
+
+    transform: translateY(-50%);
+
+    width: 29%;
+
+    pointer-events: none;
+
+}
+
+.eyebrow {
+
+    display: block;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    color: var(--gold);
+
+    margin-bottom: 22px;
+
+}
+
+h1 {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-weight: 300;
+
+    font-size: clamp(48px, 5.3vw, 100px);
+
+    line-height: 0.87;
+
+    letter-spacing: -2px;
+
+}
+
+h1 em {
+
+    display: block;
+
+    font-weight: 300;
+
+    color: #c4c8b4;
+
+}
+
+.line {
+
+    height: 1px;
+
+    width: 48px;
+
+    background: var(--gold);
+
+    margin: 30px 0;
+
+    opacity: 0.7;
+
+}
+
+.tagline {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: 26px;
+
+    font-style: italic;
+
+    line-height: 1.1;
+
+    color: #c3c8b8;
+
+}
+
+.description {
+
+    margin-top: 24px;
+
+    max-width: 245px;
+
+    font-size: 12px;
+
+    line-height: 1.9;
+
+    color: var(--muted);
+
+}
+
+.specimen {
+
+    position: fixed;
+
+    right: 5%;
+
+    top: 38%;
+
+    width: 145px;
+
+    pointer-events: none;
+
+}
+
+.specimen .eyebrow {
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+
+}
+
+.specimen h3 {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: 30px;
+
+    font-weight: 400;
+
+    margin-bottom: 24px;
+
+}
+
+.fact {
+
+    padding: 13px 0;
+
+    border-top: 1px solid #ffffff15;
+
+}
+
+.fact span {
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+
+    color: var(--gold);
+
+}
+
+.fact p {
+
+    font-size: 11px;
+
+    color: #a9b1a3;
+
+    margin-top: 7px;
+
+}
+
+.bottom {
+
+    position: fixed;
+
+    bottom: 4%;
+
+    width: 100%;
+
+    text-align: center;
+
+    pointer-events: none;
+
+}
+
+#status {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-style: italic;
+
+    font-size: 21px;
+
+    color: #b4bca9;
+
+    margin-bottom: 20px;
+
+}
+
+.buttons {
+
+    display: inline-flex;
+
+    gap: 8px;
+
+    pointer-events: auto;
+
+}
+
+button {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 14px 22px;
+
+    background: #101810;
+
+    border: 1px solid #6c78564d;
+
+    border-radius: 2px;
+
+    color: var(--ivory);
+
+    font-family: 'Manrope', sans-serif;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+}
+
+button span {
+
+    color: var(--gold);
+
+    font-size: 9px;
+
+}
+
+button:hover {
+
+    background: #34422a;
+
+    border-color: var(--gold);
+
+}
+
+button:focus-visible {
+
+    outline: 2px solid var(--gold);
+
+    outline-offset: 4px;
+
+}
+
+.hint {
+
+    font-size: 8px;
+
+    letter-spacing: 2.5px;
+
+    margin-top: 24px;
+
+    color: #75816e;
+
+}
+
+/* Loading screen */
+
+#loading {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
+
+    background: #080d0a;
+
+    display: grid;
+
+    place-items: center;
+
+}
+
+.loading-inner {
+
+    text-align: center;
+
+    width: min(420px, 85%);
+
+}
+
+.loading-inner h2 {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: 45px;
+
+    font-weight: 300;
+
+}
+
+.progress-track {
+
+    height: 2px;
+
+    background: #293228;
+
+    margin: 30px 0 20px;
+
+}
+
+#progress {
+
+    height: 100%;
+
+    width: 0%;
+
+    background: var(--gold);
+
+    transition: width 0.3s ease;
+
+}
+
+#loading-text {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+}
+
+#loading-error {
+
+    color: #d3a092;
+
+    font-size: 12px;
+
+    margin-top: 15px;
+
+}
+
+.reveal {
+
+    opacity: 0;
+
+}
+
+@media (max-width: 900px) {
+
+    .specimen {
+
+        display: none;
+
+    }
+
+    .editorial {
+
+        top: 12%;
+
+        left: 0;
+
+        width: 100%;
+
+        text-align: center;
+
+        transform: none;
+
+    }
+
+    h1 {
+
+        font-size: 58px;
+
+    }
+
+    .eyebrow {
+
+        font-size: 8px;
+
+        margin-bottom: 15px;
+
+    }
+
+    .description,
+    .line {
+
+        display: none;
+
+    }
+
+    .tagline {
+
+        margin-top: 15px;
+
+        font-size: 20px;
+
+    }
+
+    .topbar {
+
+        padding: 22px 5%;
+
+    }
+
+    .brand {
+
+        font-size: 10px;
+
+        letter-spacing: 2px;
+
+    }
+
+    .edition {
+
+        font-size: 7px;
+
+        letter-spacing: 1px;
+
+    }
+
+    button {
+
+        padding: 12px 15px;
+
+        gap: 8px;
+
+    }
+
+    #status {
+
+        font-size: 18px;
+
+    }
+
+}
